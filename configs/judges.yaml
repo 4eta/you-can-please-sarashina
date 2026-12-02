@@ -1,0 +1,31 @@
+# 審査員モデルの設定（2026-12-02 更新）。
+# 方針（依頼者の指示）:
+#   - Claude と Codex はローカルの CLI（claude -p、codex exec）で呼ぶ。
+#   - Sarashina は Sarashina API（無償ベータ）を直接呼ぶ。
+#   - 思考（thinking / reasoning）は全審査員 low にそろえる。
+# CLI の隔離方法は src/sarashina_judge_search/models/cli.py の docstring を参照。
+# CLI では temperature と seed を指定できない。
+judges:
+  - name: sarashina
+    provider: openai_compatible
+    model: sarashina3.2-mini-thinking
+    base_url: https://api.sarashina.ai/v1
+    api_key_env: SARASHINA_API_KEY
+    params: {temperature: 0.0, seed: 0, reasoning_effort: low, max_completion_tokens: 2048}
+    response_format: json_object
+    price_per_1m_input: 0.0   # 無償ベータ（2026-10-13開始）
+    price_per_1m_output: 0.0
+    requests_per_minute: 25   # 公式上限30 RPM、バースト不可のため余裕を持たせる
+    timeout: 120
+  - name: claude
+    provider: claude_cli
+    model: claude-sonnet-5-5
+    params: {effort: low}
+    timeout: 180
+    max_retries: 3
+  - name: codex
+    provider: codex_cli
+    model: gpt-6.1-terra      # 依頼者は gpt-6.2-terra を指定。手元の Codex に存在しないため terra 系最新を使う
+    params: {reasoning_effort: low}
+    timeout: 300
+    max_retries: 3

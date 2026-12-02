@@ -1,0 +1,19 @@
+# Phase 1 予備実験。お題2種それぞれで、ランダムな30文章を各審査員が1回ずつ採点する（180回）。
+name: pilot
+topics_file: data/topics.json
+blocks_files:
+  - data/blocks/boss_disagreement.json
+  - data/blocks/good_llm.json
+prompt_file: prompts/judge_v1.txt
+output_dir: results/pilot
+cache_db: results/cache.sqlite
+judges_file: configs/judges.yaml
+char_range: [200, 400]
+parse_retries: 2
+max_api_calls: 300          # 安全上限。超えたら中断する
+objective: {kind: std, normalization: none}
+pilot:
+  n_essays: 30
+  seed: 0
+  rescore_first: 5          # 最初の5文章を各審査員でもう2回、キャッシュなしで再採点する
+  rescore_repeats: 2

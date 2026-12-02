@@ -1,0 +1,22 @@
+# Phase 2 小規模探索。お題2種それぞれで、ランダムサーチと山登り法を各50評価で1試行ずつ（最大600回）。
+name: search_small
+topics_file: data/topics.json
+blocks_files:
+  - data/blocks/boss_disagreement.json
+  - data/blocks/good_llm.json
+prompt_file: prompts/judge_v1.txt
+output_dir: results/search_small
+cache_db: results/cache.sqlite
+judges_file: configs/judges.yaml
+char_range: [200, 400]
+parse_retries: 2
+max_api_calls: 700
+objective: {kind: std, normalization: none}
+# 標準化スコアで探索する場合（予備実験後に作られる統計を使う）:
+# objective: {kind: std, normalization: zscore, stats_file: "results/pilot/{topic_id}/norm_stats.json"}
+search:
+  budget: 50
+  seeds: [0]
+  methods:
+    - {name: random}
+    - {name: hill_climbing, n_blocks: 1, accept_ties: true, restart_after: null}
