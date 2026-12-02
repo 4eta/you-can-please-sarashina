@@ -214,16 +214,19 @@ class Evaluator:
     def rescore_text(self, essay: str, tag: str, repeats: int = 1) -> dict[str, list[int | None]]:
         """キャッシュを使わずに再採点し、rescores テーブルに独立した結果として保存する。"""
         out: dict[str, list[int | None]] = {}
-        prompt = self.prompt.render(self.block_set.topic.title, essay)
         for j in self.judges:
-            key = self._key(j, essay)
-            out[j.config.name] = []
-            for _ in range(repeats):
-                score, raw, _ = self._call(j, prompt)
-                self.store.add_rescore(key, tag=tag, judge=j.config.name, model=j.config.model,
-                                       essay=essay, score=score, raw=raw)
-                out[j.config.name].append(score)
+            out[j.config.name] = [self.rescore_once(j.config.name, essay, tag)[0]
+                                  for _ in range(repeats)]
         return out
+
+    def rescore_once(self, judge_name: str, essay: str, tag: str) -> tuple[int | None, dict | None]:
+        """1つの審査員で1回だけ再採点する（キャッシュなし）。並列に呼べる。合計点と内訳を返す。"""
+        j = next(j for j in self.judges if j.config.name == judge_name)
+        prompt = self.prompt.render(self.block_set.topic.title, essay)
+        score, raw, _ = self._call(j, prompt)
+        self.store.add_rescore(self._key(j, essay), tag=tag, judge=judge_name,
+                               model=j.config.model, essay=essay, score=score, raw=raw)
+        return score, parse_details(raw)
 
     def counters(self) -> dict:
         return {
