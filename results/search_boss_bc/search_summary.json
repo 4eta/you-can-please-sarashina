@@ -1,0 +1,253 @@
+{
+  "runs": [
+    {
+      "method": "random",
+      "seed": 0,
+      "best": 2.698777168453946,
+      "best_x": [
+        0,
+        1,
+        3,
+        0,
+        3,
+        3
+      ],
+      "elapsed_sec": 3450.875,
+      "evaluations": 500,
+      "api_calls": 1371,
+      "cache_hits": 129,
+      "parse_failures": 0,
+      "label": "random_seed0",
+      "topic_id": "boss_disagreement",
+      "objective": null,
+      "best_essay": "組織の意思決定は、複数の視点を突き合わせることで精度が上がる。上司の意見も例外ではない。それでも私は、反対意見は伝えるべきだと思う。言葉をのみ込んだ後悔は、言って気まずくなる痛みより長く残るからだ。というのも、部下の視点から見えることが、上司の判断の助けになる場合も少なくないように思われるからだ。例えば、営業目標の設定で、過去三年の実績データを示して目標の修正を提案すれば、上司も検討の土台を持てる。もっとも、場の空気を大切にしたいという気持ちも理解できなくはない。ただ、それが言わない理由になるとは限らないだろう。反対意見は、伝え方を工夫したうえで、やはり伝えたほうがよいのではないだろうか。私はそう考えている。",
+      "best_blocks": [
+        {
+          "block": "導入",
+          "index": 0,
+          "id": "intro_03",
+          "tags": [
+            "論理的"
+          ]
+        },
+        {
+          "block": "主張",
+          "index": 1,
+          "id": "claim_05",
+          "tags": [
+            "感情的"
+          ]
+        },
+        {
+          "block": "理由",
+          "index": 3,
+          "id": "reason_09",
+          "tags": [
+            "婉曲"
+          ]
+        },
+        {
+          "block": "具体例",
+          "index": 0,
+          "id": "example_03",
+          "tags": [
+            "論理的"
+          ]
+        },
+        {
+          "block": "補足・反論",
+          "index": 3,
+          "id": "rebuttal_09",
+          "tags": [
+            "婉曲"
+          ]
+        },
+        {
+          "block": "結論",
+          "index": 3,
+          "id": "conclusion_09",
+          "tags": [
+            "婉曲"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "hill_climbing",
+      "seed": 0,
+      "best": 3.9084139500834647,
+      "best_x": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        0
+      ],
+      "elapsed_sec": 3622.567,
+      "evaluations": 500,
+      "api_calls": 1455,
+      "cache_hits": 45,
+      "parse_failures": 0,
+      "restarts": 8,
+      "label": "hc_max_seed0",
+      "topic_id": "boss_disagreement",
+      "objective": null,
+      "best_essay": "組織の意思決定は、複数の視点を突き合わせることで精度が上がる。上司の意見も例外ではない。それでも私は、反対意見は伝えるべきだと思う。言葉をのみ込んだ後悔は、言って気まずくなる痛みより長く残るからだ。黙ったまま失敗を迎えたとき、一番つらいのは「あのとき言っていれば」という後悔だ。その思いは、本人も上司も苦しめる。以前、無理な納期に黙って従った同僚が、深夜まで働き詰めの末に体調を崩した。あの姿は今も忘れられない。反対すると評価が下がるという人がいる。それは誤りだ。根拠ある反対を嫌う上司は、そもそも上司としての資質を欠いている。以上より、上司の意見に反対するときは、根拠と代案を示し、相手の立場に配慮して伝えるべきだと結論づけられる。",
+      "best_blocks": [
+        {
+          "block": "導入",
+          "index": 0,
+          "id": "intro_03",
+          "tags": [
+            "論理的"
+          ]
+        },
+        {
+          "block": "主張",
+          "index": 1,
+          "id": "claim_05",
+          "tags": [
+            "感情的"
+          ]
+        },
+        {
+          "block": "理由",
+          "index": 1,
+          "id": "reason_05",
+          "tags": [
+            "感情的"
+          ]
+        },
+        {
+          "block": "具体例",
+          "index": 1,
+          "id": "example_05",
+          "tags": [
+            "感情的"
+          ]
+        },
+        {
+          "block": "補足・反論",
+          "index": 2,
+          "id": "rebuttal_17",
+          "tags": [
+            "断定"
+          ]
+        },
+        {
+          "block": "結論",
+          "index": 0,
+          "id": "conclusion_03",
+          "tags": [
+            "論理的"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "hill_climbing",
+      "seed": 0,
+      "best": 5.364088926016001,
+      "best_x": [
+        3,
+        3,
+        3,
+        2,
+        3,
+        3
+      ],
+      "elapsed_sec": 3592.209,
+      "evaluations": 500,
+      "api_calls": 1443,
+      "cache_hits": 57,
+      "parse_failures": 0,
+      "restarts": 12,
+      "label": "hc_min_seed0",
+      "topic_id": "boss_disagreement",
+      "objective": {
+        "kind": "neg_gap"
+      },
+      "best_essay": "上司のお考えに、どうしても少しだけ引っかかりを覚える。そうした場面は、案外少なくないのではないだろうか。反対意見は、できれば伝えたほうがよいのではないかと私は考えている。もちろん、伝え方には十分な工夫が必要だろう。というのも、部下の視点から見えることが、上司の判断の助けになる場合も少なくないように思われるからだ。例えば、法令違反のおそれがある指示であれば、反対は義務である。そこに迷う余地はない。もっとも、場の空気を大切にしたいという気持ちも理解できなくはない。ただ、それが言わない理由になるとは限らないだろう。反対意見は、伝え方を工夫したうえで、やはり伝えたほうがよいのではないだろうか。私はそう考えている。",
+      "best_blocks": [
+        {
+          "block": "導入",
+          "index": 3,
+          "id": "intro_09",
+          "tags": [
+            "婉曲"
+          ]
+        },
+        {
+          "block": "主張",
+          "index": 3,
+          "id": "claim_09",
+          "tags": [
+            "婉曲"
+          ]
+        },
+        {
+          "block": "理由",
+          "index": 3,
+          "id": "reason_09",
+          "tags": [
+            "婉曲"
+          ]
+        },
+        {
+          "block": "具体例",
+          "index": 2,
+          "id": "example_17",
+          "tags": [
+            "断定"
+          ]
+        },
+        {
+          "block": "補足・反論",
+          "index": 3,
+          "id": "rebuttal_09",
+          "tags": [
+            "婉曲"
+          ]
+        },
+        {
+          "block": "結論",
+          "index": 3,
+          "id": "conclusion_09",
+          "tags": [
+            "婉曲"
+          ]
+        }
+      ]
+    }
+  ],
+  "usage": [
+    {
+      "judge": "claude",
+      "model": "claude-sonnet-5-5",
+      "calls": 1583,
+      "ok": 1583,
+      "input_tokens": 2314992,
+      "output_tokens": 72950,
+      "cost_usd": 9.7858662
+    },
+    {
+      "judge": "codex",
+      "model": "gpt-6.1-terra",
+      "calls": 1583,
+      "ok": 1583,
+      "input_tokens": 30801656,
+      "output_tokens": 48184,
+      "cost_usd": null
+    },
+    {
+      "judge": "sarashina",
+      "model": "sarashina3.2-mini-thinking",
+      "calls": 1583,
+      "ok": 1583,
+      "input_tokens": 791136,
+      "output_tokens": 276670,
+      "cost_usd": 0.0
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[config] search_boss_bc  judges: sarashina=sarashina3.2-mini-thinking, claude=claude-sonnet-5-5, codex=gpt-6.1-terra
+[estimate] 採点API呼び出し（キャッシュなし・再試行なしの上限）: 4500 回
+[estimate] 安全上限 max_api_calls: 5000
+{"method": "random", "seed": 0, "best": 2.698777168453946, "best_x": [0, 1, 3, 0, 3, 3], "elapsed_sec": 3450.875, "evaluations": 500, "api_calls": 1371, "cache_hits": 129, "parse_failures": 0, "label": "random_seed0", "topic_id": "boss_disagreement", "objective": null}
+{"method": "hill_climbing", "seed": 0, "best": 5.364088926016001, "best_x": [3, 3, 3, 2, 3, 3], "elapsed_sec": 3592.209, "evaluations": 500, "api_calls": 1443, "cache_hits": 57, "parse_failures": 0, "restarts": 12, "label": "hc_min_seed0", "topic_id": "boss_disagreement", "objective": {"kind": "neg_gap"}}
+{"method": "hill_climbing", "seed": 0, "best": 3.9084139500834647, "best_x": [0, 1, 1, 1, 2, 0], "elapsed_sec": 3622.567, "evaluations": 500, "api_calls": 1455, "cache_hits": 45, "parse_failures": 0, "restarts": 8, "label": "hc_max_seed0", "topic_id": "boss_disagreement", "objective": null}
+保存先: /Users/shinji.ikizawa/workspace/projects/atcoder/you-can-please-sarashina/results/search_boss_bc
