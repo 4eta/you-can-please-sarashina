@@ -1,9 +1,13 @@
-"""山登り法。
+"""山登り法（first improvement、局所最適でランダムリスタート）。
 
-近傍: ランダムに k 個のブロックを選び、それぞれ現在と異なる候補に置き換える（既定 k=1）。
-受理: 候補の目的関数値が現在解以上なら受理する（accept_ties=False なら真に大きい場合のみ）。
-リスタート: restart_after 回連続で改善しなければ、ランダムな解からやり直す（None なら無効）。
-評価予算: 初期解の評価も含めて budget 回。
+近傍: 1ブロックを現在と異なる候補に置き換えた解（n_blocks=1 のとき 6×4=24 個）。
+手順:
+1. 現在解の近傍をランダムな順に1つずつ評価する（重複なし）。
+2. 現在解より良ければ、その場で移る（first improvement）。
+   同点は、まだ現在解になったことのない解なら受理する（accept_ties=True のとき）。
+3. すべての近傍で移れなければ局所最適とみなし、未評価のランダムな解からやり直す。
+評価予算: 初期解・リスタート解の評価も含めて budget 回。
+この試行内で評価済みの解は、予算を使わずに既知の値で比較する。
 """
 
 from __future__ import annotations
@@ -17,6 +21,7 @@ from .common import StepLogger
 
 def neighbor(x: Solution, sizes: tuple[int, ...], rng: random.Random,
              n_blocks: int = 1) -> tuple[Solution, list[int]]:
+    """ランダムな近傍を1つ返す（複数ブロック同時変更にも使える）。"""
     movable = [b for b, s in enumerate(sizes) if s > 1]
     blocks = rng.sample(movable, min(n_blocks, len(movable)))
     y = list(x)
@@ -26,56 +31,84 @@ def neighbor(x: Solution, sizes: tuple[int, ...], rng: random.Random,
     return tuple(y), sorted(blocks)
 
 
+def all_neighbors(x: Solution, sizes: tuple[int, ...]) -> list[tuple[Solution, int]]:
+    """1ブロックだけ変えた近傍をすべて返す。要素は (近傍解, 変更したブロック)。"""
+    out = []
+    for b, s in enumerate(sizes):
+        for v in range(s):
+            if v != x[b]:
+                y = list(x)
+                y[b] = v
+                out.append((tuple(y), b))
+    return out
+
+
 def hill_climbing(
     evaluator: Evaluator,
     budget: int,
     rng: random.Random,
     logger: StepLogger,
     *,
-    n_blocks: int = 1,
     accept_ties: bool = True,
-    restart_after: int | None = None,
     init: Solution | None = None,
 ) -> dict:
     bs = evaluator.block_set
     sizes = bs.sizes
-    seen: set[Solution] = set()
+    known: dict[Solution, float | None] = {}  # この試行で評価した解とその値
+    visited: set[Solution] = set()  # 現在解になったことのある解
     used = 0
 
-    def start(note: str) -> tuple[Solution | None, float | None]:
+    def evaluate(y: Solution, current: Solution | None, fx: float | None,
+                 changed: int | None, note: str | None) -> float | None:
         nonlocal used
-        x0 = init if (init is not None and note == "init") else bs.random_solution(rng)
-        r = evaluator.evaluate(x0)
-        used += 1
-        seen.add(x0)
-        logger.log(result=r, current=None, current_value=None, changed_block=None,
-                   accepted=r.objective is not None, note=note)
-        return (x0, r.objective) if r.objective is not None else (None, None)
-
-    x, fx = start("init")
-    stall = 0
-    while used < budget:
-        if x is None:  # 初期解が評価できなかった場合はランダムに選び直す
-            x, fx = start("restart")
-            continue
-        y, changed = neighbor(x, sizes, rng, n_blocks)
-        for _ in range(100):
-            if y not in seen:
-                break
-            y, changed = neighbor(x, sizes, rng, n_blocks)
-        seen.add(y)
         r = evaluator.evaluate(y)
         used += 1
-        fy = r.objective
-        accept = fy is not None and (fy > fx or (accept_ties and fy == fx))
-        improved = fy is not None and fy > fx
-        logger.log(result=r, current=x, current_value=fx,
-                   changed_block=changed[0] if len(changed) == 1 else None,
-                   accepted=accept, note=None if len(changed) == 1 else f"blocks={changed}")
-        if accept:
-            x, fx = y, fy
-        stall = 0 if improved else stall + 1
-        if restart_after is not None and stall >= restart_after and used < budget:
-            x, fx = start("restart")
-            stall = 0
-    return logger.close()
+        known[y] = r.objective
+        accept = (current is None and r.objective is not None) or (
+            current is not None and r.objective is not None and fx is not None
+            and (r.objective > fx or (accept_ties and r.objective == fx and y not in visited)))
+        logger.log(result=r, current=current, current_value=fx, changed_block=changed,
+                   accepted=accept, note=note)
+        return r.objective
+
+    def random_start(note: str) -> tuple[Solution | None, float | None]:
+        if init is not None and note == "init":
+            x0 = init
+        else:
+            x0 = bs.random_solution(rng)
+            for _ in range(1000):
+                if x0 not in known:
+                    break
+                x0 = bs.random_solution(rng)
+        fx0 = evaluate(x0, None, None, None, note)
+        return (x0, fx0) if fx0 is not None else (None, None)
+
+    x, fx = random_start("init")
+    restarts = 0
+    while used < budget:
+        if x is None:
+            x, fx = random_start("restart")
+            continue
+        visited.add(x)
+        order = all_neighbors(x, sizes)
+        rng.shuffle(order)
+        moved = False
+        for y, b in order:
+            if used >= budget:
+                break
+            fy = known[y] if y in known else evaluate(y, x, fx, b, None)
+            if fy is not None and (fy > fx or (accept_ties and fy == fx and y not in visited)):
+                x, fx = y, fy
+                moved = True
+                break
+        if used >= budget:
+            break
+        if not moved:  # 局所最適
+            restarts += 1
+            x, fx = random_start("restart")
+    s = logger.close()
+    s["restarts"] = restarts
+    return s
+
+
+__all__ = ["all_neighbors", "hill_climbing", "neighbor"]

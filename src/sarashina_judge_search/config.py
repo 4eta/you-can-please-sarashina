@@ -85,12 +85,14 @@ def build_objective(cfg: ExperimentConfig, topic_id: str,
 
 def build_evaluator(cfg: ExperimentConfig, *, blocks_file: str, purpose: str,
                     objective: Objective | None = None,
-                    store: Store | None = None) -> Evaluator:
+                    store: Store | None = None,
+                    judges: list | None = None) -> Evaluator:
+    """評価器を作る。judges を渡すと、複数の評価器で審査員（とレート制限）を共有できる。"""
     topics = load_topics(cfg.topics_file)
     bs: BlockSet = load_block_set(blocks_file, topics)
     return Evaluator(
         block_set=bs,
-        judges=[build_judge(j) for j in cfg.judges],
+        judges=judges if judges is not None else [build_judge(j) for j in cfg.judges],
         prompt=PromptTemplate.load(cfg.prompt_file),
         store=store or Store(cfg.cache_db),
         objective=objective or build_objective(cfg, bs.topic.id),

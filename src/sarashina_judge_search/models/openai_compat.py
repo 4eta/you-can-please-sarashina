@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 import random
+import threading
 import time
 
 import httpx
@@ -37,12 +38,14 @@ class OpenAICompatJudge:
         self.client = client or httpx.Client(timeout=config.timeout, headers=headers)
         self._min_interval = 60.0 / config.requests_per_minute if config.requests_per_minute else 0
         self._last_call = 0.0
+        self._throttle_lock = threading.Lock()  # 複数スレッドで共有してもレート制限を守る
 
     def _throttle(self) -> None:
-        wait = self._last_call + self._min_interval - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        self._last_call = time.monotonic()
+        with self._throttle_lock:
+            wait = self._last_call + self._min_interval - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            self._last_call = time.monotonic()
 
     def _payload(self, prompt: str) -> dict:
         body: dict = {

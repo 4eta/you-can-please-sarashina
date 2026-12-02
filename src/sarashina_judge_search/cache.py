@@ -96,9 +96,14 @@ class Store:
         self.conn.close()
 
     def get(self, key: str) -> int | None:
+        hit = self.get_with_raw(key)
+        return None if hit is None else hit[0]
+
+    def get_with_raw(self, key: str) -> tuple[int, str] | None:
         with self.lock:
-            row = self.conn.execute("SELECT score FROM judgments WHERE key=?", (key,)).fetchone()
-        return None if row is None else int(row[0])
+            row = self.conn.execute("SELECT score, raw FROM judgments WHERE key=?",
+                                    (key,)).fetchone()
+        return None if row is None else (int(row[0]), row[1])
 
     def put(self, key: str, *, judge: str, model: str, prompt_version: str, topic_id: str,
             essay: str, params: dict, score: int, raw: str) -> None:

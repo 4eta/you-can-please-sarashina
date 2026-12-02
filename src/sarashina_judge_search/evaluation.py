@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -16,7 +17,25 @@ from pathlib import Path
 from .cache import Store, cache_key
 from .essay import BlockSet, Solution
 from .models import DEFAULT_SCORING, Judge, ParseError, Scoring, parse_score
-from .objectives import Objective
+from .objectives import Objective, normalize
+
+# 同じ (審査員, 文章) を複数スレッドが同時に採点しないためのキーごとのロック
+_KEY_LOCKS: dict[str, threading.Lock] = {}
+_KEY_LOCKS_GUARD = threading.Lock()
+
+
+def _key_lock(key: str) -> threading.Lock:
+    with _KEY_LOCKS_GUARD:
+        return _KEY_LOCKS.setdefault(key, threading.Lock())
+
+
+def parse_details(raw: str) -> dict | None:
+    """生の応答から採点JSON（観点別の点など）を取り出す。失敗したら None。"""
+    try:
+        obj = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
+    except ValueError:
+        return None
+    return obj if isinstance(obj, dict) else None
 
 
 class BudgetExceeded(RuntimeError):
@@ -51,6 +70,8 @@ class EvalResult:
     api_calls: int = 0
     cache_hits: int = 0
     raw: dict[str, str] = field(default_factory=dict)
+    details: dict[str, dict | None] = field(default_factory=dict)  # 観点別の点など
+    normalized: dict[str, float] | None = None  # 正規化後のスコア（Zスコアなど）
 
 
 @dataclass
@@ -129,24 +150,30 @@ class Evaluator:
         return None, raw, calls
 
     def judge_text(self, judge: Judge, essay: str) -> tuple[int | None, str, bool]:
-        """キャッシュを使って1つの審査員で採点する。戻り値は (score, raw, cache_hit)。"""
+        """キャッシュを使って1つの審査員で採点する。戻り値は (score, raw, cache_hit)。
+
+        キャッシュヒット時も、保存してある生の応答を返す。
+        """
         key = self._key(judge, essay)
-        cached = self.store.get(key)
-        if cached is not None:
-            with self._lock:
-                self.n_cache_hits += 1
-            return cached, "", True
-        prompt = self.prompt.render(self.block_set.topic.title, essay)
-        score, raw, _ = self._call(judge, prompt)
-        if score is not None:
-            c = judge.config
-            self.store.put(key, judge=c.name, model=c.model, prompt_version=self.prompt.version,
-                           topic_id=self.block_set.topic.id, essay=essay, params=c.params,
-                           score=score, raw=raw)
-        return score, raw, False
+        with _key_lock(key):
+            cached = self.store.get_with_raw(key)
+            if cached is not None:
+                with self._lock:
+                    self.n_cache_hits += 1
+                return cached[0], cached[1], True
+            prompt = self.prompt.render(self.block_set.topic.title, essay)
+            score, raw, _ = self._call(judge, prompt)
+            if score is not None:
+                c = judge.config
+                self.store.put(key, judge=c.name, model=c.model,
+                               prompt_version=self.prompt.version,
+                               topic_id=self.block_set.topic.id, essay=essay, params=c.params,
+                               score=score, raw=raw)
+            return score, raw, False
 
     def evaluate_text(self, essay: str, x: Solution | None = None) -> EvalResult:
-        self.n_evaluations += 1
+        with self._lock:
+            self.n_evaluations += 1
         n = len(essay)
         lo, hi = self.char_range
         if not lo <= n <= hi:
@@ -161,11 +188,15 @@ class Evaluator:
                 results = list(pool.map(lambda j: self.judge_text(j, essay), self.judges))
         else:
             results = [self.judge_text(j, essay) for j in self.judges]
+        details: dict[str, dict | None] = {}
         for j, (s, raw, _) in zip(self.judges, results, strict=True):
             scores[j.config.name] = s
             if raw:
                 raws[j.config.name] = raw
+                details[j.config.name] = parse_details(raw)
         return EvalResult(
+            details=details,
+            normalized=normalize(scores, self.objective.stats),
             x=x,
             essay=essay,
             char_count=n,

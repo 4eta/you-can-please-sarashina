@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -30,6 +31,7 @@ class StepLogger:
     def __post_init__(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._f = self.path.open("w", encoding="utf-8")
+        self._lock = threading.Lock()
 
     def log(
         self,
@@ -41,6 +43,11 @@ class StepLogger:
         accepted: bool,
         note: str | None = None,
     ) -> None:
+        with self._lock:
+            self._log(result=result, current=current, current_value=current_value,
+                      changed_block=changed_block, accepted=accepted, note=note)
+
+    def _log(self, *, result, current, current_value, changed_block, accepted, note) -> None:
         self.steps += 1
         if result.objective is not None and (self.best is None or result.objective > self.best):
             self.best = result.objective
@@ -55,6 +62,8 @@ class StepLogger:
             "candidate": list(result.x) if result.x is not None else None,
             "changed_block": changed_block,
             "scores": result.scores,
+            "normalized": result.normalized,
+            "details": result.details,
             "objective": result.objective,
             "feasible": result.feasible,
             "accepted": accepted,
@@ -69,6 +78,7 @@ class StepLogger:
             "parse_failures": ev.n_parse_failures,
             "elapsed_sec": round(time.perf_counter() - self.started, 3),
             "note": note,
+            "essay": result.essay,
         }
         self._f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         self._f.flush()

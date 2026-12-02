@@ -1,0 +1,31 @@
+# 探索実験（2026-12-02 に依頼者と決定）
+# - お題: boss_disagreement のみ
+# - 採点: judge_v2_bc（5観点×0〜9点、合計0〜45）
+# - 目的関数: g(x) = z_sarashina − mean(z_claude, z_codex)。Zスコアの基準は pilot_v2_bc の30文章で固定
+# - 手法: ランダムサーチ1本（最大化・最小化の両方に使う）、山登り法を最大化・最小化で1本ずつ
+# - 評価予算: 各試行500
+name: search_boss_bc
+topics_file: data/topics.json
+blocks_files:
+  - data/blocks/boss_disagreement.json
+prompt_file: prompts/judge_v2_bc.txt
+output_dir: results/search_boss_bc
+cache_db: results/cache.sqlite
+judges_file: configs/judges.yaml
+char_range: [200, 400]
+parse_retries: 2
+max_api_calls: 5000
+scoring: {keys: [relevance, naturalness, coherence, persuasiveness, expressiveness], min: 0, max: 9}
+objective:
+  kind: gap
+  target: sarashina
+  normalization: zscore
+  stats_file: "results/pilot_v2_bc/{topic_id}/norm_stats.json"
+search:
+  budget: 500
+  seed: 0
+  parallel_runs: 3
+  runs:
+    - {label: random_seed0, method: random}
+    - {label: hc_max_seed0, method: hill_climbing}
+    - {label: hc_min_seed0, method: hill_climbing, objective: {kind: neg_gap}}
