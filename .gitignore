@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+# 採点キャッシュはサイズが大きくなりうるのでコミットしない（ログとサマリはコミット可）
+results/**/*.sqlite
+results/**/*.sqlite-*
+results/mock*/
