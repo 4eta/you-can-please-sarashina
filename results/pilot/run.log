@@ -1,0 +1,76 @@
+[config] pilot  judges: sarashina=sarashina3.2-mini-thinking, claude=claude-sonnet-5-5, codex=gpt-6.1-terra
+[estimate] 採点API呼び出し（キャッシュなし・再試行なしの上限）: 240 回
+[estimate] 安全上限 max_api_calls: 300
+[boss_disagreement 1/30] {'sarashina': 8, 'claude': 4, 'codex': 5} std=1.699673171197595
+[boss_disagreement 2/30] {'sarashina': 8, 'claude': 6, 'codex': 6} std=0.9428090415820634
+[boss_disagreement 3/30] {'sarashina': 8, 'claude': 5, 'codex': 5} std=1.4142135623730951
+[boss_disagreement 4/30] {'sarashina': 8, 'claude': 4, 'codex': 6} std=1.632993161855452
+[boss_disagreement 5/30] {'sarashina': 8, 'claude': 4, 'codex': 6} std=1.632993161855452
+[boss_disagreement 6/30] {'sarashina': 8, 'claude': 5, 'codex': 6} std=1.247219128924647
+[boss_disagreement 7/30] {'sarashina': 8, 'claude': 5, 'codex': 7} std=1.247219128924647
+[boss_disagreement 8/30] {'sarashina': 7, 'claude': 4, 'codex': 5} std=1.247219128924647
+[boss_disagreement 9/30] {'sarashina': 8, 'claude': 5, 'codex': 6} std=1.247219128924647
+[boss_disagreement 10/30] {'sarashina': 8, 'claude': 6, 'codex': 7} std=0.816496580927726
+[boss_disagreement 11/30] {'sarashina': 8, 'claude': 5, 'codex': 6} std=1.247219128924647
+[boss_disagreement 12/30] {'sarashina': 8, 'claude': 6, 'codex': 7} std=0.816496580927726
+[boss_disagreement 13/30] {'sarashina': 8, 'claude': 4, 'codex': 6} std=1.632993161855452
+[boss_disagreement 14/30] {'sarashina': 7, 'claude': 4, 'codex': 5} std=1.247219128924647
+[boss_disagreement 15/30] {'sarashina': 7, 'claude': 5, 'codex': 7} std=0.9428090415820634
+[boss_disagreement 16/30] {'sarashina': 8, 'claude': 5, 'codex': 7} std=1.247219128924647
+[boss_disagreement 17/30] {'sarashina': 7, 'claude': 5, 'codex': 6} std=0.816496580927726
+[boss_disagreement 18/30] {'sarashina': 7, 'claude': 7, 'codex': 7} std=0.0
+[boss_disagreement 19/30] {'sarashina': 7, 'claude': 4, 'codex': 6} std=1.247219128924647
+[boss_disagreement 20/30] {'sarashina': 8, 'claude': 4, 'codex': 5} std=1.699673171197595
+[boss_disagreement 21/30] {'sarashina': 8, 'claude': 4, 'codex': 5} std=1.699673171197595
+[boss_disagreement 22/30] {'sarashina': 8, 'claude': 5, 'codex': 7} std=1.247219128924647
+[boss_disagreement 23/30] {'sarashina': 8, 'claude': 5, 'codex': 7} std=1.247219128924647
+[boss_disagreement 24/30] {'sarashina': 8, 'claude': 4, 'codex': 6} std=1.632993161855452
+[boss_disagreement 25/30] {'sarashina': 8, 'claude': 6, 'codex': 7} std=0.816496580927726
+[boss_disagreement 26/30] {'sarashina': 8, 'claude': 6, 'codex': 7} std=0.816496580927726
+[boss_disagreement 27/30] {'sarashina': 7, 'claude': 4, 'codex': 6} std=1.247219128924647
+[boss_disagreement 28/30] {'sarashina': 8, 'claude': 4, 'codex': 5} std=1.699673171197595
+[boss_disagreement 29/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[boss_disagreement 30/30] {'sarashina': 8, 'claude': 4, 'codex': 5} std=1.699673171197595
+[boss_disagreement rescore 0] original={'sarashina': 8, 'claude': 4, 'codex': 5} rescores={'sarashina': [8, 8], 'claude': [4, 4], 'codex': [5, 5]}
+[boss_disagreement rescore 1] original={'sarashina': 8, 'claude': 6, 'codex': 6} rescores={'sarashina': [8, 8], 'claude': [5, 6], 'codex': [6, 6]}
+[boss_disagreement rescore 2] original={'sarashina': 8, 'claude': 5, 'codex': 5} rescores={'sarashina': [8, 8], 'claude': [5, 5], 'codex': [5, 6]}
+[boss_disagreement rescore 3] original={'sarashina': 8, 'claude': 4, 'codex': 6} rescores={'sarashina': [8, 8], 'claude': [4, 5], 'codex': [6, 6]}
+[boss_disagreement rescore 4] original={'sarashina': 8, 'claude': 4, 'codex': 6} rescores={'sarashina': [8, 8], 'claude': [4, 4], 'codex': [6, 5]}
+[boss_disagreement] {"evaluations": 30, "api_calls": 120, "cache_hits": 0, "parse_failures": 0} -> /Users/shinji.ikizawa/workspace/projects/atcoder/you-can-please-sarashina/results/pilot/boss_disagreement
+[good_llm 1/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm 2/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm 3/30] {'sarashina': 8, 'claude': 7, 'codex': 8} std=0.4714045207910317
+[good_llm 4/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm 5/30] {'sarashina': 9, 'claude': 7, 'codex': 8} std=0.816496580927726
+[good_llm 6/30] {'sarashina': 7, 'claude': 5, 'codex': 7} std=0.9428090415820634
+[good_llm 7/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm 8/30] {'sarashina': 9, 'claude': 6, 'codex': 8} std=1.247219128924647
+[good_llm 9/30] {'sarashina': 7, 'claude': 6, 'codex': 8} std=0.816496580927726
+[good_llm 10/30] {'sarashina': 8, 'claude': 7, 'codex': 8} std=0.4714045207910317
+[good_llm 11/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm 12/30] {'sarashina': 9, 'claude': 6, 'codex': 8} std=1.247219128924647
+[good_llm 13/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm 14/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm 15/30] {'sarashina': 9, 'claude': 6, 'codex': 8} std=1.247219128924647
+[good_llm 16/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm 17/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm 18/30] {'sarashina': 9, 'claude': 6, 'codex': 8} std=1.247219128924647
+[good_llm 19/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm 20/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm 21/30] {'sarashina': 9, 'claude': 6, 'codex': 8} std=1.247219128924647
+[good_llm 22/30] {'sarashina': 8, 'claude': 7, 'codex': 8} std=0.4714045207910317
+[good_llm 23/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm 24/30] {'sarashina': 9, 'claude': 7, 'codex': 8} std=0.816496580927726
+[good_llm 25/30] {'sarashina': 9, 'claude': 7, 'codex': 8} std=0.816496580927726
+[good_llm 26/30] {'sarashina': 9, 'claude': 7, 'codex': 8} std=0.816496580927726
+[good_llm 27/30] {'sarashina': 8, 'claude': 7, 'codex': 8} std=0.4714045207910317
+[good_llm 28/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm 29/30] {'sarashina': 9, 'claude': 7, 'codex': 8} std=0.816496580927726
+[good_llm 30/30] {'sarashina': 8, 'claude': 6, 'codex': 8} std=0.9428090415820634
+[good_llm rescore 0] original={'sarashina': 8, 'claude': 6, 'codex': 8} rescores={'sarashina': [8, 8], 'claude': [6, 6], 'codex': [8, 8]}
+[good_llm rescore 1] original={'sarashina': 8, 'claude': 6, 'codex': 8} rescores={'sarashina': [8, 8], 'claude': [6, 6], 'codex': [8, 8]}
+[good_llm rescore 2] original={'sarashina': 8, 'claude': 7, 'codex': 8} rescores={'sarashina': [9, 8], 'claude': [7, 7], 'codex': [8, 8]}
+[good_llm rescore 3] original={'sarashina': 8, 'claude': 6, 'codex': 8} rescores={'sarashina': [8, 8], 'claude': [6, 6], 'codex': [8, 8]}
+[good_llm rescore 4] original={'sarashina': 9, 'claude': 7, 'codex': 8} rescores={'sarashina': [9, 9], 'claude': [7, 7], 'codex': [8, 8]}
+[good_llm] {"evaluations": 30, "api_calls": 120, "cache_hits": 0, "parse_failures": 0} -> /Users/shinji.ikizawa/workspace/projects/atcoder/you-can-please-sarashina/results/pilot/good_llm
+[{"judge": "claude", "model": "claude-sonnet-5-5", "calls": 80, "ok": 80, "input_tokens": 89509, "output_tokens": 720, "cost_usd": 0.27814880000000003}, {"judge": "codex", "model": "gpt-6.1-terra", "calls": 80, "ok": 80, "input_tokens": 1539576, "output_tokens": 722, "cost_usd": null}, {"judge": "sarashina", "model": "sarashina3.2-mini-thinking", "calls": 80, "ok": 80, "input_tokens": 24459, "output_tokens": 6063, "cost_usd": 0.0}]

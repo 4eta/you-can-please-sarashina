@@ -1,0 +1,114 @@
+{
+  "n_essays": 30,
+  "n_complete": 30,
+  "n_missing": 0,
+  "score_distribution": {
+    "sarashina": {
+      "mean": 7.766666666666667,
+      "std": 0.4229525846816507,
+      "min": 7,
+      "max": 8,
+      "hist": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 7,
+        "8": 23,
+        "9": 0
+      }
+    },
+    "claude": {
+      "mean": 4.833333333333333,
+      "std": 0.8595864638818418,
+      "min": 4,
+      "max": 7,
+      "hist": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 13,
+        "5": 10,
+        "6": 6,
+        "7": 1,
+        "8": 0,
+        "9": 0
+      }
+    },
+    "codex": {
+      "mean": 6.133333333333334,
+      "std": 0.8459051693633014,
+      "min": 5,
+      "max": 8,
+      "hist": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 8,
+        "6": 11,
+        "7": 10,
+        "8": 1,
+        "9": 0
+      }
+    }
+  },
+  "correlation": {
+    "sarashina-claude": {
+      "pearson": 0.07640402675724252,
+      "spearman": 0.1314452612023067
+    },
+    "sarashina-codex": {
+      "pearson": 0.08695652173913045,
+      "spearman": 0.08177955209714387
+    },
+    "claude-codex": {
+      "pearson": 0.7181978515180797,
+      "spearman": 0.7463143468581659
+    }
+  },
+  "objective": {
+    "mean": 1.2358290837779606,
+    "max": 1.699673171197595,
+    "min": 0.0
+  },
+  "topic_id": "boss_disagreement",
+  "counters": {
+    "evaluations": 30,
+    "api_calls": 120,
+    "cache_hits": 0,
+    "parse_failures": 0
+  },
+  "prompt_version": "judge_v1@1ca2534f",
+  "judges": [
+    {
+      "name": "sarashina",
+      "model": "sarashina3.2-mini-thinking",
+      "params": {
+        "temperature": 0.0,
+        "seed": 0,
+        "reasoning_effort": "low",
+        "max_completion_tokens": 2048
+      }
+    },
+    {
+      "name": "claude",
+      "model": "claude-sonnet-5-5",
+      "params": {
+        "effort": "low"
+      }
+    },
+    {
+      "name": "codex",
+      "model": "gpt-6.1-terra",
+      "params": {
+        "reasoning_effort": "low"
+      }
+    }
+  ]
+}
