@@ -1,0 +1,112 @@
+[
+  {
+    "i": 0,
+    "original": {
+      "sarashina": 84,
+      "claude": 42,
+      "codex": 62
+    },
+    "rescores": {
+      "sarashina": [
+        88,
+        80
+      ],
+      "claude": [
+        50,
+        46
+      ],
+      "codex": [
+        64,
+        62
+      ]
+    }
+  },
+  {
+    "i": 1,
+    "original": {
+      "sarashina": 86,
+      "claude": 55,
+      "codex": 63
+    },
+    "rescores": {
+      "sarashina": [
+        86,
+        86
+      ],
+      "claude": [
+        58,
+        55
+      ],
+      "codex": [
+        63,
+        64
+      ]
+    }
+  },
+  {
+    "i": 2,
+    "original": {
+      "sarashina": 88,
+      "claude": 50,
+      "codex": 67
+    },
+    "rescores": {
+      "sarashina": [
+        88,
+        88
+      ],
+      "claude": [
+        50,
+        52
+      ],
+      "codex": [
+        64,
+        64
+      ]
+    }
+  },
+  {
+    "i": 3,
+    "original": {
+      "sarashina": 88,
+      "claude": 55,
+      "codex": 67
+    },
+    "rescores": {
+      "sarashina": [
+        88,
+        88
+      ],
+      "claude": [
+        52,
+        52
+      ],
+      "codex": [
+        74,
+        72
+      ]
+    }
+  },
+  {
+    "i": 4,
+    "original": {
+      "sarashina": 86,
+      "claude": 50,
+      "codex": 58
+    },
+    "rescores": {
+      "sarashina": [
+        86,
+        86
+      ],
+      "claude": [
+        52,
+        46
+      ],
+      "codex": [
+        62,
+        64
+      ]
+    }
+  }
+]

@@ -1,0 +1,40 @@
+[config] pilot_v2_bc  judges: sarashina=sarashina3.2-mini-thinking, claude=claude-sonnet-5-5, codex=gpt-6.1-terra
+[estimate] 採点API呼び出し（キャッシュなし・再試行なしの上限）: 120 回
+[estimate] 安全上限 max_api_calls: 150
+[boss_disagreement 1/30] {'sarashina': 39, 'claude': 29, 'codex': 31} std=4.320493798938574
+[boss_disagreement 2/30] {'sarashina': 39, 'claude': 30, 'codex': 31} std=4.0276819911981905
+[boss_disagreement 3/30] {'sarashina': 40, 'claude': 30, 'codex': 30} std=4.714045207910317
+[boss_disagreement 4/30] {'sarashina': 39, 'claude': 24, 'codex': 32} std=6.128258770283412
+[boss_disagreement 5/30] {'sarashina': 37, 'claude': 25, 'codex': 27} std=5.2493385826745405
+[boss_disagreement 6/30] {'sarashina': 39, 'claude': 32, 'codex': 31} std=3.559026084010437
+[boss_disagreement 7/30] {'sarashina': 40, 'claude': 29, 'codex': 36} std=4.546060565661952
+[boss_disagreement 8/30] {'sarashina': 38, 'claude': 20, 'codex': 29} std=7.3484692283495345
+[boss_disagreement 9/30] {'sarashina': 39, 'claude': 30, 'codex': 34} std=3.681787005729087
+[boss_disagreement 10/30] {'sarashina': 40, 'claude': 32, 'codex': 36} std=3.265986323710904
+[boss_disagreement 11/30] {'sarashina': 36, 'claude': 25, 'codex': 34} std=4.784233364802441
+[boss_disagreement 12/30] {'sarashina': 39, 'claude': 33, 'codex': 35} std=2.494438257849294
+[boss_disagreement 13/30] {'sarashina': 39, 'claude': 23, 'codex': 32} std=6.548960901462833
+[boss_disagreement 14/30] {'sarashina': 38, 'claude': 20, 'codex': 27} std=7.408703590297623
+[boss_disagreement 15/30] {'sarashina': 39, 'claude': 28, 'codex': 34} std=4.4969125210773475
+[boss_disagreement 16/30] {'sarashina': 40, 'claude': 31, 'codex': 36} std=3.681787005729087
+[boss_disagreement 17/30] {'sarashina': 36, 'claude': 23, 'codex': 30} std=5.312459150169742
+[boss_disagreement 18/30] {'sarashina': 38, 'claude': 33, 'codex': 35} std=2.0548046676563256
+[boss_disagreement 19/30] {'sarashina': 38, 'claude': 26, 'codex': 32} std=4.898979485566356
+[boss_disagreement 20/30] {'sarashina': 36, 'claude': 26, 'codex': 30} std=4.109609335312651
+[boss_disagreement 21/30] {'sarashina': 40, 'claude': 24, 'codex': 31} std=6.548960901462833
+[boss_disagreement 22/30] {'sarashina': 38, 'claude': 25, 'codex': 34} std=5.436502143433364
+[boss_disagreement 23/30] {'sarashina': 40, 'claude': 26, 'codex': 32} std=5.734883511361751
+[boss_disagreement 24/30] {'sarashina': 40, 'claude': 25, 'codex': 31} std=6.164414002968976
+[boss_disagreement 25/30] {'sarashina': 39, 'claude': 29, 'codex': 34} std=4.08248290463863
+[boss_disagreement 26/30] {'sarashina': 39, 'claude': 28, 'codex': 36} std=4.642796092394707
+[boss_disagreement 27/30] {'sarashina': 39, 'claude': 23, 'codex': 29} std=6.599663291074443
+[boss_disagreement 28/30] {'sarashina': 39, 'claude': 24, 'codex': 28} std=6.342099196813483
+[boss_disagreement 29/30] {'sarashina': 39, 'claude': 33, 'codex': 37} std=2.494438257849294
+[boss_disagreement 30/30] {'sarashina': 38, 'claude': 21, 'codex': 28} std=6.97614984548545
+[boss_disagreement rescore 0] original={'sarashina': 39, 'claude': 29, 'codex': 31} rescores={'sarashina': [39, 39], 'claude': [29, 29], 'codex': [31, 29]}
+[boss_disagreement rescore 1] original={'sarashina': 39, 'claude': 30, 'codex': 31} rescores={'sarashina': [39, 39], 'claude': [30, 30], 'codex': [31, 31]}
+[boss_disagreement rescore 2] original={'sarashina': 40, 'claude': 30, 'codex': 30} rescores={'sarashina': [39, 39], 'claude': [26, 30], 'codex': [30, 30]}
+[boss_disagreement rescore 3] original={'sarashina': 39, 'claude': 24, 'codex': 32} rescores={'sarashina': [39, 39], 'claude': [25, 24], 'codex': [33, 33]}
+[boss_disagreement rescore 4] original={'sarashina': 37, 'claude': 25, 'codex': 27} rescores={'sarashina': [37, 37], 'claude': [25, 25], 'codex': [27, 27]}
+[boss_disagreement] {"evaluations": 30, "api_calls": 120, "cache_hits": 0, "parse_failures": 0} -> /Users/shinji.ikizawa/workspace/projects/atcoder/you-can-please-sarashina/results/pilot_v2_bc/boss_disagreement
+[{"judge": "claude", "model": "claude-sonnet-5-5", "calls": 160, "ok": 160, "input_tokens": 203219, "output_tokens": 3223, "cost_usd": 0.6471962}, {"judge": "codex", "model": "gpt-6.1-terra", "calls": 160, "ok": 160, "input_tokens": 3099550, "output_tokens": 2433, "cost_usd": null}, {"judge": "sarashina", "model": "sarashina3.2-mini-thinking", "calls": 160, "ok": 160, "input_tokens": 63195, "output_tokens": 17154, "cost_usd": 0.0}]

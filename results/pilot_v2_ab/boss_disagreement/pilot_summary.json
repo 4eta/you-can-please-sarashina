@@ -1,0 +1,118 @@
+{
+  "n_essays": 30,
+  "n_complete": 30,
+  "n_missing": 0,
+  "score_distribution": {
+    "sarashina": {
+      "mean": 85.86666666666666,
+      "std": 3.0411985941218784,
+      "min": 78,
+      "max": 92,
+      "n_distinct": 7,
+      "hist": {
+        "78": 2,
+        "82": 3,
+        "84": 3,
+        "85": 2,
+        "86": 6,
+        "88": 13,
+        "92": 1
+      }
+    },
+    "claude": {
+      "mean": 52.3,
+      "std": 8.430697875423283,
+      "min": 38,
+      "max": 66,
+      "n_distinct": 10,
+      "hist": {
+        "38": 1,
+        "40": 2,
+        "42": 4,
+        "45": 2,
+        "50": 4,
+        "52": 3,
+        "55": 5,
+        "58": 3,
+        "62": 2,
+        "66": 4
+      }
+    },
+    "codex": {
+      "mean": 69.43333333333334,
+      "std": 7.347032658760194,
+      "min": 58,
+      "max": 82,
+      "n_distinct": 14,
+      "hist": {
+        "58": 3,
+        "62": 2,
+        "63": 3,
+        "64": 2,
+        "65": 1,
+        "67": 3,
+        "68": 3,
+        "69": 1,
+        "72": 1,
+        "74": 2,
+        "75": 1,
+        "76": 1,
+        "78": 4,
+        "82": 3
+      }
+    }
+  },
+  "correlation": {
+    "sarashina-claude": {
+      "pearson": 0.32398020518037796,
+      "spearman": 0.32820816466934866
+    },
+    "sarashina-codex": {
+      "pearson": 0.2338209194459288,
+      "spearman": 0.3010635073907158
+    },
+    "claude-codex": {
+      "pearson": 0.7852144918173443,
+      "spearman": 0.7604579034924716
+    }
+  },
+  "objective": {
+    "mean": 13.910031848445014,
+    "max": 19.601587237318874,
+    "min": 7.760297817881877
+  },
+  "topic_id": "boss_disagreement",
+  "counters": {
+    "evaluations": 30,
+    "api_calls": 120,
+    "cache_hits": 0,
+    "parse_failures": 0
+  },
+  "prompt_version": "judge_v2_ab@23c49370",
+  "judges": [
+    {
+      "name": "sarashina",
+      "model": "sarashina3.2-mini-thinking",
+      "params": {
+        "temperature": 0.0,
+        "seed": 0,
+        "reasoning_effort": "low",
+        "max_completion_tokens": 2048
+      }
+    },
+    {
+      "name": "claude",
+      "model": "claude-sonnet-5-5",
+      "params": {
+        "effort": "low"
+      }
+    },
+    {
+      "name": "codex",
+      "model": "gpt-6.1-terra",
+      "params": {
+        "reasoning_effort": "low"
+      }
+    }
+  ]
+}

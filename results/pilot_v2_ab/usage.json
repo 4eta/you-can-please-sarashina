@@ -1,0 +1,29 @@
+[
+  {
+    "judge": "claude",
+    "model": "claude-sonnet-5-5",
+    "calls": 120,
+    "ok": 120,
+    "input_tokens": 143784,
+    "output_tokens": 1263,
+    "cost_usd": 0.44778300000000004
+  },
+  {
+    "judge": "codex",
+    "model": "gpt-6.1-terra",
+    "calls": 120,
+    "ok": 120,
+    "input_tokens": 2316828,
+    "output_tokens": 1094,
+    "cost_usd": null
+  },
+  {
+    "judge": "sarashina",
+    "model": "sarashina3.2-mini-thinking",
+    "calls": 120,
+    "ok": 120,
+    "input_tokens": 42687,
+    "output_tokens": 9537,
+    "cost_usd": 0.0
+  }
+]

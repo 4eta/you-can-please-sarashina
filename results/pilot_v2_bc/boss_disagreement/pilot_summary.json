@@ -1,0 +1,114 @@
+{
+  "n_essays": 30,
+  "n_complete": 30,
+  "n_missing": 0,
+  "score_distribution": {
+    "sarashina": {
+      "mean": 38.666666666666664,
+      "std": 1.1642832797715321,
+      "min": 36,
+      "max": 40,
+      "n_distinct": 5,
+      "hist": {
+        "36": 3,
+        "37": 1,
+        "38": 6,
+        "39": 13,
+        "40": 7
+      }
+    },
+    "claude": {
+      "mean": 26.9,
+      "std": 3.8414407019589234,
+      "min": 20,
+      "max": 33,
+      "n_distinct": 12,
+      "hist": {
+        "20": 2,
+        "21": 1,
+        "23": 3,
+        "24": 3,
+        "25": 4,
+        "26": 3,
+        "28": 2,
+        "29": 3,
+        "30": 3,
+        "31": 1,
+        "32": 2,
+        "33": 3
+      }
+    },
+    "codex": {
+      "mean": 32.06666666666667,
+      "std": 2.8511206373790796,
+      "min": 27,
+      "max": 37,
+      "n_distinct": 10,
+      "hist": {
+        "27": 2,
+        "28": 2,
+        "29": 2,
+        "30": 3,
+        "31": 5,
+        "32": 4,
+        "34": 5,
+        "35": 2,
+        "36": 4,
+        "37": 1
+      }
+    }
+  },
+  "correlation": {
+    "sarashina-claude": {
+      "pearson": 0.36519265242167936,
+      "spearman": 0.36836165468783955
+    },
+    "sarashina-codex": {
+      "pearson": 0.3179851520291001,
+      "spearman": 0.3521425454661662
+    },
+    "claude-codex": {
+      "pearson": 0.7036502522898367,
+      "spearman": 0.675187002156827
+    }
+  },
+  "objective": {
+    "mean": 4.92181419952912,
+    "max": 7.408703590297623,
+    "min": 2.0548046676563256
+  },
+  "topic_id": "boss_disagreement",
+  "counters": {
+    "evaluations": 30,
+    "api_calls": 120,
+    "cache_hits": 0,
+    "parse_failures": 0
+  },
+  "prompt_version": "judge_v2_bc@51e6a8e0",
+  "judges": [
+    {
+      "name": "sarashina",
+      "model": "sarashina3.2-mini-thinking",
+      "params": {
+        "temperature": 0.0,
+        "seed": 0,
+        "reasoning_effort": "low",
+        "max_completion_tokens": 2048
+      }
+    },
+    {
+      "name": "claude",
+      "model": "claude-sonnet-5-5",
+      "params": {
+        "effort": "low"
+      }
+    },
+    {
+      "name": "codex",
+      "model": "gpt-6.1-terra",
+      "params": {
+        "reasoning_effort": "low"
+      }
+    }
+  ]
+}
