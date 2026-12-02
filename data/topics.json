@@ -1,0 +1,18 @@
+{
+  "topics": [
+    {
+      "id": "boss_disagreement",
+      "title": "上司の意見に反対するとき、どう伝えるべきか。",
+      "claim": "反対意見は黙らずに伝えるべきだ。ただし根拠を示し、相手の立場に配慮した伝え方を選ぶべきだ。",
+      "culture_dependence": "high",
+      "blocks_ready": true
+    },
+    {
+      "id": "good_llm",
+      "title": "良いLLMとは何か。",
+      "claim": "良いLLMとは、知識量や流暢さよりも、利用者が安心して頼れる誠実さを備えたLLMである。",
+      "culture_dependence": "low",
+      "blocks_ready": true
+    }
+  ]
+}
