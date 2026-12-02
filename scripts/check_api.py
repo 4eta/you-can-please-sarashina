@@ -31,7 +31,7 @@ def main() -> None:
         print(f"[{j.config.name}] tokens in={resp.input_tokens} out={resp.output_tokens}")
         print(f"[{j.config.name}] raw: {resp.text[:300]!r}")
         try:
-            print(f"[{j.config.name}] parsed score: {parse_score(resp.text)}")
+            print(f"[{j.config.name}] parsed score: {parse_score(resp.text, ev.scoring)}")
         except ValueError as e:
             print(f"[{j.config.name}] PARSE FAILED: {e}")
 

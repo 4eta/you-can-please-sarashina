@@ -151,3 +151,17 @@ def test_mock_judge_is_deterministic(block_set):
     j1, j2 = make_judges()[0], make_judges()[0]
     prompt = PROMPT.render("お題", block_set.assemble((2,) * 6))
     assert json.loads(j1.complete(prompt).text) == json.loads(j2.complete(prompt).text)
+
+
+def test_parse_aspect_scores():
+    from sarashina_judge_search.models import Scoring
+
+    sc = Scoring(keys=("a", "b", "c"), min_score=0, max_score=9)
+    assert parse_score('{"a": 3, "b": 4, "c": 9}', sc) == 16
+    assert parse_score('結果: {"a": 0, "b": 0, "c": 1}', sc) == 1
+    for bad in ['{"a": 3, "b": 4}', '{"a": 3, "b": 4, "c": 10}', '{"a": 3, "b": "4", "c": 1}']:
+        with pytest.raises(ParseError):
+            parse_score(bad, sc)
+    wide = Scoring(keys=("score",), min_score=0, max_score=100)
+    assert parse_score('{"score": 73}', wide) == 73
+    assert wide.total_range == (0, 100) and sc.total_range == (0, 27)

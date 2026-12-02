@@ -60,7 +60,8 @@ def pilot_summary(records: list[dict]) -> dict:
             "std": statistics.pstdev(v) if len(v) > 1 else None,
             "min": min(v, default=None),
             "max": max(v, default=None),
-            "hist": {str(s): v.count(s) for s in range(10)},
+            "n_distinct": len(set(v)),
+            "hist": {str(s): v.count(s) for s in sorted(set(v))},
         }
         for j, v in by_judge.items()
     }
@@ -90,9 +91,9 @@ def plot_pilot(records: list[dict], out: str | Path) -> None:
     fig, axes = plt.subplots(1, len(judges), figsize=(4 * len(judges), 3), sharey=True)
     for ax, j in zip(axes, judges, strict=True):
         v = [r["scores"][j] for r in complete]
-        ax.hist(v, bins=range(11), align="left", rwidth=0.8)
+        lo, hi = (min(v), max(v)) if v else (0, 9)
+        ax.hist(v, bins=range(lo, hi + 2), align="left", rwidth=0.8)
         ax.set_title(j)
-        ax.set_xticks(range(10))
         ax.set_xlabel("score")
     axes[0].set_ylabel("文章数")
     fig.tight_layout()

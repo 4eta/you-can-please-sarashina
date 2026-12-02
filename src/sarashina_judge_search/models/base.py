@@ -52,10 +52,47 @@ class ParseError(ValueError):
 _JSON_OBJ = re.compile(r"\{[^{}]*\}")
 
 
-def parse_score(text: str) -> int:
-    """応答テキストから {"score": 整数} を取り出す。
+@dataclass(frozen=True)
+class Scoring:
+    """採点の出力形式。
 
-    受理するのは 0〜9 の整数（7.0 のような整数値の小数は受理）だけ。
+    - keys が ("score",) なら総合点を1つ返させる。
+    - 複数の keys なら観点別に採点させ、その合計を点とする。
+    各キーの値は min_score〜max_score の整数でなければならない。
+    """
+
+    keys: tuple[str, ...] = ("score",)
+    min_score: int = SCORE_MIN
+    max_score: int = SCORE_MAX
+
+    @classmethod
+    def from_dict(cls, d: dict | None) -> Scoring:
+        if not d:
+            return cls()
+        return cls(keys=tuple(d.get("keys", ("score",))),
+                   min_score=int(d.get("min", SCORE_MIN)), max_score=int(d.get("max", SCORE_MAX)))
+
+    @property
+    def total_range(self) -> tuple[int, int]:
+        n = len(self.keys)
+        return self.min_score * n, self.max_score * n
+
+
+DEFAULT_SCORING = Scoring()
+
+
+def _as_int(v) -> int | None:
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, float) and v.is_integer():
+        return int(v)
+    return v if isinstance(v, int) else None
+
+
+def parse_score(text: str, scoring: Scoring = DEFAULT_SCORING) -> int:
+    """応答テキストから採点JSONを取り出し、点（観点別なら合計）を返す。
+
+    受理するのは範囲内の整数（7.0 のような整数値の小数は受理）だけ。
     それ以外は ParseError を送出し、0点として扱わない。
     """
     candidates = [text.strip()]
@@ -66,14 +103,13 @@ def parse_score(text: str) -> int:
             obj = json.loads(c)
         except json.JSONDecodeError:
             continue
-        if not isinstance(obj, dict) or "score" not in obj:
+        if not isinstance(obj, dict) or not all(k in obj for k in scoring.keys):
             continue
-        v = obj["score"]
-        if isinstance(v, bool):
-            continue
-        if isinstance(v, float) and v.is_integer():
-            v = int(v)
-        if isinstance(v, int) and SCORE_MIN <= v <= SCORE_MAX:
-            return v
-        raise ParseError(f"score が範囲外または整数でない: {v!r}")
-    raise ParseError(f"score を含むJSONが見つからない: {text[:200]!r}")
+        total = 0
+        for k in scoring.keys:
+            v = _as_int(obj[k])
+            if v is None or not scoring.min_score <= v <= scoring.max_score:
+                raise ParseError(f"{k} が範囲外または整数でない: {obj[k]!r}")
+            total += v
+        return total
+    raise ParseError(f"{list(scoring.keys)} を含むJSONが見つからない: {text[:200]!r}")

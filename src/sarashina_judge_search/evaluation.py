@@ -15,7 +15,7 @@ from pathlib import Path
 
 from .cache import Store, cache_key
 from .essay import BlockSet, Solution
-from .models import Judge, ParseError, parse_score
+from .models import DEFAULT_SCORING, Judge, ParseError, Scoring, parse_score
 from .objectives import Objective
 
 
@@ -65,6 +65,7 @@ class Evaluator:
     max_api_calls: int | None = None
     purpose: str = "search"
     parallel: bool = True  # 審査員を並列に呼ぶ
+    scoring: Scoring = DEFAULT_SCORING
     n_evaluations: int = 0
     n_api_calls: int = 0
     n_cache_hits: int = 0
@@ -112,7 +113,7 @@ class Evaluator:
                     cost += resp.output_tokens * c.price_per_1m_output / 1e6
             raw = resp.text
             try:
-                score = parse_score(resp.text)
+                score = parse_score(resp.text, self.scoring)
             except ParseError as e:
                 with self._lock:
                     self.n_parse_failures += 1

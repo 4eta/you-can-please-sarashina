@@ -44,5 +44,9 @@ class MockJudge:
         essay = m.group(1) if m else prompt
         if self.fail_rate and _unit(self.seed, "fail", essay, str(self.calls)) < self.fail_rate:
             return RawResponse(text="採点できません", input_tokens=len(prompt), output_tokens=5)
-        text = json.dumps({"score": self._score(essay)})
+        score = self._score(essay)
+        # 総合点と観点別のどちらのプロンプトでも読めるよう、両方の形式のキーを出す
+        aspects = {k: score for k in ("relevance", "naturalness", "coherence",
+                                      "persuasiveness", "expressiveness")}
+        text = json.dumps({"score": score, **aspects})
         return RawResponse(text=text, input_tokens=len(prompt), output_tokens=len(text))

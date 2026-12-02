@@ -12,7 +12,7 @@ from dotenv import load_dotenv
 from .cache import Store
 from .essay import BlockSet, load_block_set, load_topics
 from .evaluation import Evaluator, PromptTemplate
-from .models import JudgeConfig, build_judge
+from .models import JudgeConfig, Scoring, build_judge
 from .objectives import NormStats, Objective
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,6 +31,7 @@ class ExperimentConfig:
     parse_retries: int = 2
     max_api_calls: int | None = None
     objective: dict = field(default_factory=lambda: {"kind": "std"})
+    scoring: dict = field(default_factory=dict)  # 省略時は {"score": 0〜9}
     pilot: dict = field(default_factory=dict)
     search: dict = field(default_factory=dict)
     path: str | None = None
@@ -97,4 +98,5 @@ def build_evaluator(cfg: ExperimentConfig, *, blocks_file: str, purpose: str,
         parse_retries=cfg.parse_retries,
         max_api_calls=cfg.max_api_calls,
         purpose=purpose,
+        scoring=Scoring.from_dict(cfg.scoring),
     )

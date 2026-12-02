@@ -1,4 +1,4 @@
-from .base import Judge, JudgeConfig, ParseError, RawResponse, parse_score
+from .base import DEFAULT_SCORING, Judge, JudgeConfig, ParseError, RawResponse, Scoring, parse_score
 from .mock import MockJudge
 
 
@@ -21,6 +21,8 @@ def build_judge(config: JudgeConfig) -> Judge:
 
 
 __all__ = [
+    "DEFAULT_SCORING",
+    "Scoring",
     "Judge",
     "JudgeConfig",
     "MockJudge",

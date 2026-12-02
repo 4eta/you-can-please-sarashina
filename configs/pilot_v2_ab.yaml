@@ -1,0 +1,15 @@
+# 採点方式の比較（2026-12-02）。予備実験と同じ30文章（boss_disagreement、シード0）を採点し直す。
+name: pilot_v2_ab
+topics_file: data/topics.json
+blocks_files:
+  - data/blocks/boss_disagreement.json
+prompt_file: prompts/judge_v2_ab.txt
+output_dir: results/pilot_v2_ab
+cache_db: results/cache.sqlite
+judges_file: configs/judges.yaml
+char_range: [200, 400]
+parse_retries: 2
+max_api_calls: 150
+objective: {kind: std, normalization: none}
+scoring: {keys: [score], min: 0, max: 100}          # A+B: 0〜100点、点の帯ごとの基準つき
+pilot: {n_essays: 30, seed: 0, rescore_first: 5, rescore_repeats: 2}
