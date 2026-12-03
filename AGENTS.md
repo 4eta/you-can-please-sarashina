@@ -10,6 +10,7 @@
 - 期待と違う結果も、そのまま結果として扱う。
 
 最初に [docs/theme.md](docs/theme.md)（原案）と [docs/project_plan.md](docs/project_plan.md)（現行計画）を読むこと。
+現在の状態と次の作業は [docs/handoff.md](docs/handoff.md) にある。
 
 ## 絶対に守ること
 
