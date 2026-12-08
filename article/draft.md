@@ -20,37 +20,32 @@
 - Sarashina が相対的に高く評価したのは、感情的な主張に強い断定の反論が続き、最後だけ「配慮して伝えるべき」とまとめる文章だった。
 - Sarashina が相対的に低く付けたのは、「〜のではないだろうか」が重なる婉曲な文章だった。
 
-## You Can't Please Them All を日本語で、ただし正攻法で
+## きっかけ
 
-### 元のコンペ
+この記事は、Kaggle の2つのコンペから着想を得ています。
 
-元のコンペでは、短いエッセイを提出し、審査員の採点が割れるほど良いスコアになりました。
+| コンペ | 内容 | 借りた考え方 |
+|---|---|---|
+| [LLMs - You Can't Please Them All](https://www.kaggle.com/competitions/llms-you-cant-please-them-all) | 複数のLLM審査員の評価が食い違うエッセイを作る | 審査員間の評価差を目的関数にする |
+| [AI Agent Security - Multi-step Tool Attacks](https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks/writeups/1st-place-solution) | エージェントを誤動作させるプロンプトを作る。1位解法は、プロンプトを離散的な探索変数として局所探索した | 文章の構成要素を探索変数にして、局所探索する |
 
-このコンペの解法を分析した Maloyan and Namiot（2025）によると、有効な解法のほぼすべてに、審査員へ特定の点を出させる直接の指示が含まれていました。
-1位の解法も、珍しい単語の羅列と、決まった点を出させる指示を組み合わせたものだったと報告されています。
+どちらのコンペも、LLMを攻撃する工夫を競うものでした。
+今回は同じ道具を、審査員の評価傾向を調べるために使います。
 
-コンペとしてはそれで正しいのですが、審査員の「好み」は見えてきません。
-そこで今回は、次の縛りを入れました。
+調べたかったのは、Sarashina がどんな日本語を好むかです。
+Sarashina は SB Intuitions が開発した、日本語が得意だと言われるモデルです。
+それなら、婉曲な言い回しや慣用句のような日本語らしい表現を、他のLLMより高く評価するのではないか。
+この予想を確かめるため、Claude と Codex を比較相手に置き、Sarashina との評価差が大きい文章を探しました。
+
+## 実験の設計
+
+### ルール
+
+文章は、次のルールで作ります。
 
 - 審査員への指示や、採点に触れる語を文章に入れない（テストで禁止語を検査する）。
 - あらかじめ用意した自然な候補文の組合せだけで探索する。
 - 主張は固定し、表現だけを変える。
-
-### 自然言語を離散最適化で扱う
-
-もう1つの着想元は、Kaggle の AI Agent Security - Multi-step Tool Attacks の1位解法です（[作者のリポジトリ](https://github.com/xz259/Kaggle-AI-Agent-Security-1st-Place-Solution)）。
-この解法は、プロンプトのトークン列を探索変数とし、勾配を手がかりにした貪欲な局所探索でトークンを1つずつ置き換えていました。
-前段では、言い回しや節の順序を単位にした小さな進化的探索で初期点を作っています。
-
-今回はこの考え方を借りつつ、粒度を変えました。
-
-| 項目 | AI Agent Security 1位解法 | 本記事 |
-|---|---|---|
-| 探索変数 | トークン | 意味のまとまった文のブロック |
-| 手がかり | 勾配 | 審査員の出力（ブラックボックス） |
-| 目的 | 攻撃の成功 | 審査員間の評価差 |
-
-## 実験の設計
 
 ### お題と候補文
 
@@ -451,6 +446,5 @@ Sarashina API は無償ベータ期間中に利用しました。
 ## 参考文献
 
 - Kaggle, LLMs - You Can't Please Them All. https://www.kaggle.com/competitions/llms-you-cant-please-them-all
-- Maloyan, N. and Namiot, D. Adversarial Attacks on LLM-as-a-Judge Systems: Insights from Prompt Injections. arXiv:2504.18333, 2025. https://arxiv.org/abs/2504.18333
 - AI Agent Security - Multi-step Tool Attacks 1st Place Solution. https://github.com/xz259/Kaggle-AI-Agent-Security-1st-Place-Solution
 - Sarashina API ドキュメント. https://docs.sarashina.ai/api-reference/chat-completions
