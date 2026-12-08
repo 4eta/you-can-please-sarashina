@@ -120,7 +120,16 @@ ClaudeやCodex利用時は、私の個人的な設定やメモリが読み込ま
 
 生の点で差を取ると、標準偏差が大きいClaudeのご機嫌に左右されてしまいます。
 そこで、この30文章の平均と標準偏差で各審査員の点を Z スコアにしました。
-目的関数は Sarashina の Z スコアから、他の2つの Z スコアの平均を引いた値です。
+
+同じ30文章で、モデル間の点数の相関（Pearson）も見ました。
+
+| 組 | 相関 |
+|---|---|
+| Claude と Codex | 0.70 |
+| Sarashina と Claude | 0.37 |
+| Sarashina と Codex | 0.32 |
+
+このお題では Claude と Codex の点が比較的似た動きをしたので、2つの Z スコアの平均を Sarashina の Z スコアと比べることにしました。
 
 ```math
 g(x) = z_{\mathrm{sarashina}}(x) - \frac{z_{\mathrm{claude}}(x) + z_{\mathrm{codex}}(x)}{2}
@@ -169,19 +178,6 @@ while used < budget:
 
 
 ## 結果
-
-### そもそもモデル間の評価はどれくらい一致するか
-
-予備実験の30文章で、審査員間の相関（Pearson）を見ました。
-
-| 組 | 相関 |
-|---|---|
-| Claude と Codex | 0.70 |
-| Sarashina と Claude | 0.37 |
-| Sarashina と Codex | 0.32 |
-
-この30文章では、Claude と Codex の点は比較的似た動きをしました。Sarashina と他の2つの相関は、それより低めでした。
-目的関数を「Sarashina 対 他の2つ」にしたのは、この背景からだったりもします。
 
 ### 探索の推移
 
